@@ -4,3 +4,8 @@ Thumbs.db
 
 # Ignore Python virtual environment
 .venv/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.venv/

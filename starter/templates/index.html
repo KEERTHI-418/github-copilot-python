@@ -1,18 +1,43 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Sudoku Game</title>
-  <link rel="stylesheet" href="/static/styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sudoku</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
 <body>
-  <h1>Sudoku Game</h1>
-  <div id="sudoku-board"></div>
-  <div class="controls">
-    <button id="new-game">New Game</button>
-    <button id="check-solution">Check Solution</button>
-    <span id="message"></span>
-  </div>
-  <script src="/static/main.js"></script>
+  <main class="game-shell">
+    <header class="topbar">
+      <div><p class="eyebrow">NUMBER PUZZLE</p><h1>Sudoku</h1></div>
+      <button id="theme-toggle" class="secondary" type="button" aria-pressed="false">Dark mode</button>
+    </header>
+    <section class="game-card" aria-label="Sudoku game">
+      <div class="game-meta">
+        <label for="difficulty">Difficulty</label>
+        <select id="difficulty">
+          <option value="45">Easy</option>
+          <option value="35" selected>Medium</option>
+          <option value="30">Hard</option>
+        </select>
+        <div class="timer" id="timer" aria-live="polite">00:00</div>
+      </div>
+      <div id="sudoku-board" role="grid" aria-label="Sudoku puzzle"></div>
+      <p id="message" role="status" aria-live="polite"></p>
+      <div class="actions">
+        <button id="new-game" type="button">New game</button>
+        <button id="check-solution" class="secondary" type="button">Check</button>
+        <button id="hint-button" class="secondary" type="button">Hint</button>
+      </div>
+      <p class="hint-count" id="hint-count">Hints used: 0</p>
+    </section>
+    <section class="leaderboard-card" aria-labelledby="leader-title">
+      <div class="leader-head"><div><p class="eyebrow">PERSONAL BESTS</p><h2 id="leader-title">Top 10</h2></div>
+      <button id="clear-leaderboard" class="text-button" type="button">Clear</button></div>
+      <ol id="leaderboard" class="leaderboard"></ol>
+      <p id="leaderboard-empty" class="muted">Complete a puzzle to record your time.</p>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='main.js') }}" defer></script>
 </body>
 </html>
